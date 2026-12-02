@@ -46,6 +46,7 @@ MATCH(a){let v=ev(a[0]);if(ie(v))return v;if(v===null)return AE;let q=rc(a[1]);i
 CONCAT(a){let s='';for(let x of a){let q=rc(x);for(let v of q?cs(q):[ev(x)]){let t=T(v);if(ie(t))return t;s+=t}}return s},
 LEFT:a=>sd(a,1),RIGHT:a=>sd(a,0),
 LEN(a){let t=T(ev(a[0]));return ie(t)?t:t.length},
+// DATE: setUTCFullYear (Date.UTC geser tahun 0-99 ke 1900-1999)
 DATE(a){let p=a.map(W);for(let v of p)if(ie(v))return v;if(p[0]<1900||p[0]>9999)return UE;let o=p[0]*12+p[1]-1,u=fl(o/12),s=new Date(0);s.setUTCFullYear(u,o-u*12,1);s=s/864e5+25569+p[2]-1;return!isFinite(s)||s<61||s>2958465?UE:s},
 YEAR:a=>pt(a,0),MONTH:a=>pt(a,1),DAY:a=>pt(a,2)};
 function bi(op,a,b){if(op==='&'){let s=T(a);if(ie(s))return s;let t=T(b);return ie(t)?t:s+t}
